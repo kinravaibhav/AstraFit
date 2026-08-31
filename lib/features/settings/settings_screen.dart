@@ -4,6 +4,9 @@ import 'package:provider/provider.dart';
 import '../../app/state/band_controller.dart';
 import '../../app/state/settings_controller.dart';
 import '../../app/theme/tokens.dart';
+// Needed for the BandConnectionStateX extension (.label) — Dart only brings an
+// extension into scope when its defining library is imported.
+import '../../data/models/device.dart';
 import '../../shared/format.dart';
 import '../../shared/widgets/surfaces.dart';
 import '../band/band_bind_screen.dart';

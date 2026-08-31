@@ -28,7 +28,14 @@ trap 'rm -rf "$BACKUP"' EXIT
 echo "==> Protecting hand-written sources"
 cp pubspec.yaml "$BACKUP/pubspec.yaml"
 cp -R lib "$BACKUP/lib"
-[ -f analysis_options.yaml ] && cp analysis_options.yaml "$BACKUP/analysis_options.yaml"
+# `if` rather than `[ ... ] && ...`: under `set -e` a trailing false test as the
+# script's last command would abort it.
+if [ -f analysis_options.yaml ]; then
+  cp analysis_options.yaml "$BACKUP/analysis_options.yaml"
+fi
+if [ -d test ]; then
+  cp -R test "$BACKUP/test"
+fi
 
 echo "==> flutter create (platform scaffolding)"
 flutter create --platforms=android,web --org com.astrafit --project-name astrafit .
@@ -37,7 +44,18 @@ echo "==> Restoring hand-written sources"
 cp "$BACKUP/pubspec.yaml" pubspec.yaml
 rm -rf lib
 cp -R "$BACKUP/lib" lib
-[ -f "$BACKUP/analysis_options.yaml" ] && cp "$BACKUP/analysis_options.yaml" analysis_options.yaml
+if [ -f "$BACKUP/analysis_options.yaml" ]; then
+  cp "$BACKUP/analysis_options.yaml" analysis_options.yaml
+fi
+
+# `flutter create` also emits a placeholder widget test that pumps `MyApp`, a
+# class this project does not have. It fails analysis, so drop it. Any real
+# test committed under test/ is restored from the backup below and kept.
+rm -f test/widget_test.dart
+rmdir test 2>/dev/null || true
+if [ -d "$BACKUP/test" ]; then
+  cp -R "$BACKUP/test" test
+fi
 
 if [ "$APPLY_OVERLAY" = "1" ]; then
   chmod +x tool/apply_platform_overlay.sh
