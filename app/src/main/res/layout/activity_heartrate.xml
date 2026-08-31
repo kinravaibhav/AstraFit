@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/setAutoHeartRate"
+                    style="@style/button_style"
+                    android:text="@string/setAutoHeartRate" />
+
+                <Button
+                    android:id="@+id/setContinuousHeartRate"
+                    style="@style/button_style"
+                    android:text="@string/setContinuousHeartRate" />
+
+                <Button
+                    android:id="@+id/setHighestRemind"
+                    style="@style/button_style"
+                    android:text="@string/setHighestRemind" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/getWarningEvent"
+                    style="@style/button_style"
+                    android:text="@string/getWarningEvent" />
+
+                <Button
+                    android:id="@+id/setHeartRateZone"
+                    style="@style/button_style"
+                    android:text="@string/setHeartRateZone" />
+
+                <Button
+                    android:id="@+id/setLowestRemind"
+                    style="@style/button_style"
+                    android:text="@string/setLowestRemind" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/setRestHeartRateMeasureType"
+                    style="@style/button_style"
+                    android:text="@string/setRestHeartRateMeasureType" />
+
+                <Button
+                    android:id="@+id/setRestHeartRateMeasureType2"
+                    style="@style/button_style"
+                    android:text="@string/setRestHeartRateMeasureType2" />
+
+                <Button
+                    android:id="@+id/setAutoStress"
+                    style="@style/button_style"
+                    android:text="@string/setAutoStress" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/downloadStressDataFile"
+                    style="@style/button_style"
+                    android:text="@string/downloadStressDataFile" />
+
+
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/syncStressHistoryData"
+                    style="@style/button_style"
+                    android:text="@string/syncStressHistoryData" />
+                <Button
+                    android:id="@+id/setAutoStressInterval"
+                    style="@style/button_style"
+                    android:text="@string/setAutoStressInterval" />
+                <Button
+                    android:id="@+id/queryAutoStressInterval"
+                    style="@style/button_style"
+                    android:text="@string/queryAutoStressInterval" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/setHeartRateInterval"
+                    style="@style/button_style"
+                    android:text="@string/setHeartRateInterval" />
+                <Button
+                    android:id="@+id/queryHeartRateInterval"
+                    style="@style/button_style"
+                    android:text="@string/queryHeartRateInterval" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/setAutoMoodEnable"
+                    style="@style/button_style"
+                    android:text="@string/setAutoMoodEnable" />
+                <Button
+                    android:id="@+id/setAutoMoodInterval"
+                    style="@style/button_style"
+                    android:text="@string/setAutoMoodInterval" />
+                <Button
+                    android:id="@+id/queryAutoMoodInterval"
+                    style="@style/button_style"
+                    android:text="@string/queryAutoMoodInterval" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/setAutoBpEnable"
+                    style="@style/button_style"
+                    android:text="@string/setAutoBpEnable" />
+                <Button
+                    android:id="@+id/setAutoBpInterval"
+                    style="@style/button_style"
+                    android:text="@string/setAutoBpInterval" />
+                <Button
+                    android:id="@+id/queryAutoBpInterval"
+                    style="@style/button_style"
+                    android:text="@string/queryAutoBpInterval" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/queryContinuousHeartRate"
+                    style="@style/button_style"
+                    android:text="@string/queryContinuousHeartRate" />
+                <Button
+                    android:id="@+id/queryAutoStress"
+                    style="@style/button_style"
+                    android:text="@string/queryAutoStress" />
+                <Button
+                    android:id="@+id/queryAutoMoodEnable"
+                    style="@style/button_style"
+                    android:text="@string/queryAutoMoodEnable" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/queryAutoBpEnable"
+                    style="@style/button_style"
+                    android:text="@string/queryAutoBpEnable" />
+                <Button
+                    android:id="@+id/queryHeartRateHighestRemind"
+                    style="@style/button_style"
+                    android:text="@string/queryHeartRateHighestRemind" />
+                <Button
+                    android:id="@+id/queryHeartRateLowestRemind"
+                    style="@style/button_style"
+                    android:text="@string/queryHeartRateLowestRemind" />
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

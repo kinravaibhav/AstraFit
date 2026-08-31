@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/syncContactsInfoToDevice"
+            style="@style/button_style"
+            android:text="@string/syncContactsInfoToDevice" />
+
+        <Button
+            android:id="@+id/deleteDeviceAllContacts"
+            style="@style/button_style"
+            android:text="@string/deleteDeviceAllContacts" />
+
+        <Button
+            android:id="@+id/queryDeviceContactsInfo"
+            style="@style/button_style"
+            android:text="@string/queryDeviceContactsInfo" />
+
+
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/syncSosCallInfo"
+            style="@style/button_style"
+            android:text="@string/syncSosCallInfo" />
+
+        <Button
+            android:id="@+id/deleteDeviceSosCall"
+            style="@style/button_style"
+            android:text="@string/deleteDeviceSosCall" />
+
+        <Button
+            android:id="@+id/queryDeviceSosCallInfo"
+            style="@style/button_style"
+            android:text="@string/queryDeviceSosCallInfo" />
+
+
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/setSmsReplyEnable"
+            style="@style/button_style"
+            android:text="@string/setSmsReplyEnable" />
+        <Button
+            android:id="@+id/querySmsReplyEnable"
+            style="@style/button_style"
+            android:text="@string/querySmsReplyEnable" />
+
+        <Button
+            android:id="@+id/syncSmsReplyContent"
+            style="@style/button_style"
+            android:text="@string/syncSmsReplyContent" />
+
+    </LinearLayout>
+</LinearLayout>

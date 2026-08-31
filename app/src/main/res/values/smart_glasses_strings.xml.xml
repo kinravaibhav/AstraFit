@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="smart_glasses_audio_device">"智能眼镜音频设备"</string>
+
+    <string name="smartSetTimeClock">"设置设备日期时间"</string>
+    <string name="smartSetTimeDisplay">"设置设备日期时间显示格式"</string>
+    <string name="smartGetTimeClock">"获取设备日期时间"</string>
+    <string name="smartGetDeviceInfo">"获取设备信息"</string>
+    <string name="smartGetBatteryInfo">"获取设备电池电量百分比"</string>
+    <string name="smartSetDeviceMac">"APP设置设备MAC"</string>
+    <string name="smartSetDeviceBluetoothName">"APP设置设备蓝牙名"</string>
+    <string name="smartSetDeviceSN">"APP设置设备SN号"</string>
+    <string name="smartSetDeviceWarrantyTime">"APP设置质量保修时间"</string>
+
+    <string name="smartGetDeviceWiFiInfo">"获取WiFi信息"</string>
+    <string name="smartSetDeviceWiFiSwitch">"设置WiFi开关"</string>
+    <string name="smartSetDeviceWiFiSSID">"设置WiFi名称"</string>
+    <string name="smartSetDeviceWiFiPassword">"设置WiFi密码"</string>
+
+    <string name="getGlassesInfo">"获取眼镜信息"</string>
+    <string name="setGlassesState">"设置眼镜模式"</string>
+    <string name="setGlassesRecordingDirection">"设置眼镜录屏方向"</string>
+    <string name="setGlassesRecordingDuration">"设置眼镜录屏时长"</string>
+    <string name="deleteGlassesFilesByType">"按照类型删除文件"</string>
+    <string name="deleteGlassesFilesByName">"按照指定名字删除文件"</string>
+    <string name="glassesDeviceResetOperation">"眼镜恢复出厂模式/关机/重启"</string>
+    <string name="toggleGlassesVideoRecording">"APP控制眼镜录视频"</string>
+    <string name="triggerGlassesPhotoCapture">"APP控制眼镜拍照"</string>
+    <string name="notifyMediaSyncCompleted">"APP通知设备同步完媒体文件"</string>
+    <string name="setVideoParameters">"设置录视频参数"</string>
+    <string name="queryVideoParameters">"获取录视频参数"</string>
+
+    <string name="getHeadsetInfo">"获取耳机信息"</string>
+    <string name="setHeadsetSoundMode">"设置耳机音效模式"</string>
+    <string name="setHeadsetBrightnessLevel">"设置耳机LED亮度等级"</string>
+    <string name="headsetDeviceResetOperation">"耳机恢复出厂模式/关机/重启"</string>
+    <string name="setHeadsetAccount">"APP设置耳机的密码"</string>
+    <string name="toggleHeadsetAudioRecording">"APP控制耳机录音"</string>
+
+    <string name="smartQueryOfflineVoiceInfo">"查询离线语音授权信息"</string>
+    <string name="smartSetAuthorizationCode">"设置授权码"</string>
+    <string name="retryImageUpload">"测试图片数据重发"</string>
+    <string name="thirdPartyDataTransmitToBle">"第三方数据透传(APP->BLE)"</string>
+    <string name="startAuthentication">"开始鉴权指令"</string>
+    <string name="setUpgradeIspFirmware">"设置升级isp固件"</string>
+
+
+</resources>

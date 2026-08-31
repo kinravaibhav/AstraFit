@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/smartSetTimeClock"
+                style="@style/button_style"
+                android:text="@string/smartSetTimeClock" />
+
+            <Button
+                android:id="@+id/smartSetTimeDisplay"
+                style="@style/button_style"
+                android:text="@string/smartSetTimeDisplay" />
+
+            <Button
+                android:id="@+id/smartGetTimeClock"
+                style="@style/button_style"
+                android:text="@string/smartGetTimeClock" />
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/smartGetDeviceInfo"
+                style="@style/button_style"
+                android:text="@string/smartGetDeviceInfo" />
+
+            <Button
+                android:id="@+id/smartGetBatteryInfo"
+                style="@style/button_style"
+                android:text="@string/smartGetBatteryInfo" />
+
+            <Button
+                android:id="@+id/smartSetDeviceMac"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceMac" />
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/smartSetDeviceBluetoothName"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceBluetoothName" />
+
+            <Button
+                android:id="@+id/smartSetDeviceSN"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceSN" />
+
+            <Button
+                android:id="@+id/smartSetDeviceWarrantyTime"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceWarrantyTime" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/linearLayout_style"
+            android:layout_marginTop="20dp">
+
+            <Button
+                android:id="@+id/smartGetDeviceWiFiInfo"
+                style="@style/button_style"
+                android:text="@string/smartGetDeviceWiFiInfo" />
+
+            <Button
+                android:id="@+id/smartSetDeviceWiFiSwitch"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceWiFiSwitch" />
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/smartSetDeviceWiFiSSID"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceWiFiSSID" />
+
+            <Button
+                android:id="@+id/smartSetDeviceWiFiPassword"
+                style="@style/button_style"
+                android:text="@string/smartSetDeviceWiFiPassword" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/linearLayout_style"
+            android:layout_marginTop="20dp">
+
+            <Button
+                android:id="@+id/getGlassesInfo"
+                style="@style/button_style"
+                android:text="@string/getGlassesInfo" />
+
+
+            <Button
+                android:id="@+id/setGlassesState"
+                style="@style/button_style"
+                android:text="@string/setGlassesState" />
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/setGlassesRecordingDirection"
+                style="@style/button_style"
+                android:text="@string/setGlassesRecordingDirection" />
+
+            <Button
+                android:id="@+id/setGlassesRecordingDuration"
+                style="@style/button_style"
+                android:text="@string/setGlassesRecordingDuration" />
+
+            <Button
+                android:id="@+id/deleteGlassesFilesByType"
+                style="@style/button_style"
+                android:text="@string/deleteGlassesFilesByType" />
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/deleteGlassesFilesByName"
+                style="@style/button_style"
+                android:text="@string/deleteGlassesFilesByName" />
+
+            <Button
+                android:id="@+id/glassesDeviceResetOperation"
+                style="@style/button_style"
+                android:text="@string/glassesDeviceResetOperation" />
+
+            <Button
+                android:id="@+id/toggleGlassesVideoRecording"
+                style="@style/button_style"
+                android:text="@string/toggleGlassesVideoRecording" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/triggerGlassesPhotoCapture"
+                style="@style/button_style"
+                android:text="@string/triggerGlassesPhotoCapture" />
+            <Button
+                android:id="@+id/notifyMediaSyncCompleted"
+                style="@style/button_style"
+                android:text="@string/notifyMediaSyncCompleted" />
+
+
+        </LinearLayout>
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/setVideoParameters"
+                style="@style/button_style"
+                android:text="@string/setVideoParameters" />
+            <Button
+                android:id="@+id/queryVideoParameters"
+                style="@style/button_style"
+                android:text="@string/queryVideoParameters" />
+
+        </LinearLayout>
+        <LinearLayout
+            style="@style/linearLayout_style"
+            android:layout_marginTop="20dp">
+
+            <Button
+                android:id="@+id/getHeadsetInfo"
+                style="@style/button_style"
+                android:text="@string/getHeadsetInfo" />
+
+            <Button
+                android:id="@+id/setHeadsetSoundMode"
+                style="@style/button_style"
+                android:text="@string/setHeadsetSoundMode" />
+
+            <Button
+                android:id="@+id/setHeadsetBrightnessLevel"
+                style="@style/button_style"
+                android:text="@string/setHeadsetBrightnessLevel" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/headsetDeviceResetOperation"
+                style="@style/button_style"
+                android:text="@string/headsetDeviceResetOperation" />
+
+            <Button
+                android:id="@+id/setHeadsetAccount"
+                style="@style/button_style"
+                android:text="@string/setHeadsetAccount" />
+
+            <Button
+                android:id="@+id/toggleHeadsetAudioRecording"
+                style="@style/button_style"
+                android:text="@string/toggleHeadsetAudioRecording" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/linearLayout_style"
+            android:layout_marginTop="20dp">
+
+            <Button
+                android:id="@+id/smartQueryOfflineVoiceInfo"
+                style="@style/button_style"
+                android:text="@string/smartQueryOfflineVoiceInfo" />
+
+            <Button
+                android:id="@+id/smartSetAuthorizationCode"
+                style="@style/button_style"
+                android:text="@string/smartSetAuthorizationCode" />
+
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/retryImageUpload"
+                style="@style/button_style"
+                android:text="@string/retryImageUpload" />
+
+
+        </LinearLayout>
+        <LinearLayout style="@style/linearLayout_style">
+
+            <Button
+                android:id="@+id/thirdPartyDataTransmitToBle"
+                style="@style/button_style"
+                android:text="@string/thirdPartyDataTransmitToBle" />
+            <Button
+                android:id="@+id/startAuthentication"
+                style="@style/button_style"
+                android:text="@string/startAuthentication" />
+            <Button
+                android:id="@+id/setUpgradeIspFirmware"
+                style="@style/button_style"
+                android:text="@string/setUpgradeIspFirmware" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

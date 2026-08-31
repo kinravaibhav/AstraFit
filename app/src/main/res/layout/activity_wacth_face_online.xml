@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/allLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/bt_load_more"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/button_margin_start"
+            android:text="@string/bt_load_more"
+            android:textAllCaps="false"
+            android:textColor="@color/text_black"
+            android:textSize="@dimen/button_text_size" />
+        <Button
+            android:id="@+id/getWatchFaceExtinguish"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/button_margin_start"
+            android:text="@string/getWatchFaceExtinguish"
+            android:textAllCaps="false"
+            android:textColor="@color/text_black"
+            android:textSize="@dimen/button_text_size" />
+        <Button
+            android:id="@+id/bt_delete_watch_face_online"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/button_margin_start"
+            android:text="@string/bt_delete_watch_face_online"
+            android:textAllCaps="false"
+            android:textColor="@color/text_black"
+            android:textSize="@dimen/button_text_size" />
+
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+
+        <Button
+            android:id="@+id/getWatchFaceAllClass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/button_margin_start"
+            android:text="@string/getWatchFaceAllClass"
+            android:textAllCaps="false"
+            android:textColor="@color/text_black"
+            android:textSize="@dimen/button_text_size" />
+        <Button
+            android:id="@+id/getWatchFaceByClass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/button_margin_start"
+            android:text="@string/getWatchFaceByClass"
+            android:textAllCaps="false"
+            android:textColor="@color/text_black"
+            android:textSize="@dimen/button_text_size" />
+        <Button
+            android:id="@+id/getWatchFaceByClassId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/button_margin_start"
+            android:text="@string/getWatchFaceByClassId"
+            android:textAllCaps="false"
+            android:textColor="@color/text_black"
+            android:textSize="@dimen/button_text_size" />
+
+    </LinearLayout>
+
+
+    <GridView
+        android:id="@+id/mGridView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:listSelector="@android:color/transparent"
+        android:numColumns="3"
+        android:verticalSpacing="20dp" />
+
+</LinearLayout>
+
+

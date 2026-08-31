@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/edtAppPushContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="APP/短信推送内容" />
+
+        <EditText
+            android:id="@+id/edtContact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="联系人:张三" />
+
+        <EditText
+            android:id="@+id/edtPhoneNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="号码：18812345678" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/linearLayout_style">
+
+                <Button
+                    android:id="@+id/btSms"
+                    style="@style/button_style"
+                    android:text="短信提醒" />
+
+                <Button
+                    android:id="@+id/btCall"
+                    style="@style/button_style"
+                    android:text="来电提醒" />
+
+                <Button
+                    android:id="@+id/btOther"
+                    style="@style/button_style"
+                    android:text="其他提醒" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+
+                <!--0x01-->
+                <Button
+                    android:id="@+id/btQQ"
+                    style="@style/button_style"
+                    android:text="QQ" />
+                <!--0x02-->
+                <Button
+                    android:id="@+id/btWechat"
+                    style="@style/button_style"
+                    android:text="Wechat" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x05-->
+                <Button
+                    android:id="@+id/btFacebook"
+                    style="@style/button_style"
+                    android:text="Facebook" />
+                <!--0x06-->
+                <Button
+                    android:id="@+id/btTwitter"
+                    style="@style/button_style"
+                    android:text="Twitter" />
+                <!--0x07-->
+                <Button
+                    android:id="@+id/btWhatsApp"
+                    style="@style/button_style"
+                    android:text="WhatsApp" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x08-->
+                <Button
+                    android:id="@+id/btSkype"
+                    style="@style/button_style"
+                    android:text="Skype" />
+                <!--0x09-->
+                <Button
+                    android:id="@+id/btFacebookMessenger"
+                    style="@style/button_style"
+                    android:text="Facebook Messenger" />
+                <!--0x0a-->
+                <Button
+                    android:id="@+id/btHangouts"
+                    style="@style/button_style"
+                    android:text="Hangouts" />
+
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x0b-->
+                <Button
+                    android:id="@+id/btLine"
+                    style="@style/button_style"
+                    android:text="Line" />
+                <!--0x0c-->
+                <Button
+                    android:id="@+id/btLinkedIn"
+                    style="@style/button_style"
+                    android:text="Linked in" />
+                <!--0x0d-->
+                <Button
+                    android:id="@+id/btInstagram"
+                    style="@style/button_style"
+                    android:text="Instagram" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x0e-->
+                <Button
+                    android:id="@+id/btViber"
+                    style="@style/button_style"
+                    android:text="Viber" />
+                <!--0x0f-->
+                <Button
+                    android:id="@+id/btKakaoTalk"
+                    style="@style/button_style"
+                    android:text="KakaoTalk" />
+                <!--0x10-->
+                <Button
+                    android:id="@+id/btVKontakte"
+                    style="@style/button_style"
+                    android:text="VKontakte" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x11-->
+                <Button
+                    android:id="@+id/btSnapchat"
+                    style="@style/button_style"
+                    android:text="Snapchat" />
+                <!--0x12-->
+                <Button
+                    android:id="@+id/btGooglePlus"
+                    style="@style/button_style"
+                    android:text="Google plus" />
+                <!--0x13-->
+                <Button
+                    android:id="@+id/btGmail"
+                    style="@style/button_style"
+                    android:text="Gmail" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x14-->
+                <Button
+                    android:id="@+id/btFlickr"
+                    style="@style/button_style"
+                    android:text="Flickr" />
+                <!--0x15-->
+                <Button
+                    android:id="@+id/btTumblr"
+                    style="@style/button_style"
+                    android:text="Tumblr" />
+                <!--0x16-->
+                <Button
+                    android:id="@+id/btPinterest"
+                    style="@style/button_style"
+                    android:text="Pinterest" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x17-->
+                <Button
+                    android:id="@+id/btYouTube"
+                    style="@style/button_style"
+                    android:text="YouTube" />
+                <!--0x18-->
+                <Button
+                    android:id="@+id/btTelegram"
+                    style="@style/button_style"
+                    android:text="Telegram" />
+                <!--0x19-->
+                <Button
+                    android:id="@+id/btTruecaller"
+                    style="@style/button_style"
+                    android:text="Truecaller" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x1a-->
+                <Button
+                    android:id="@+id/btPaytm"
+                    style="@style/button_style"
+                    android:text="Paytm" />
+                <!--0x1b-->
+                <Button
+                    android:id="@+id/btZalo"
+                    style="@style/button_style"
+                    android:text="Zalo" />
+                <!--0x1c-->
+                <Button
+                    android:id="@+id/btimo"
+                    style="@style/button_style"
+                    android:text="imo" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x1D-->
+                <Button
+                    android:id="@+id/btMicrosoftTeams"
+                    style="@style/button_style"
+                    android:text="Microsoft Teams" />
+                <!--0x1E-->
+                <Button
+                    android:id="@+id/btOutlook"
+                    style="@style/button_style"
+                    android:text="Outlook" />
+                <!--0x1F-->
+                <Button
+                    android:id="@+id/btSwiggy"
+                    style="@style/button_style"
+                    android:text="Swiggy" />
+
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x20-->
+                <Button
+                    android:id="@+id/btZomato"
+                    style="@style/button_style"
+                    android:text="Zomato" />
+                <!--0x21-->
+                <Button
+                    android:id="@+id/btGpay"
+                    style="@style/button_style"
+                    android:text="Gpay" />
+                <!--0x22-->
+                <Button
+                    android:id="@+id/btPhonePe"
+                    style="@style/button_style"
+                    android:text="PhonePe" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x23-->
+                <Button
+                    android:id="@+id/btHotstar"
+                    style="@style/button_style"
+                    android:text="Hotstar" />
+                <!--0x24-->
+                <Button
+                    android:id="@+id/btPrimeVideo"
+                    style="@style/button_style"
+                    android:text="PrimeVideo" />
+                <!--0x25-->
+                <Button
+                    android:id="@+id/btFlipkart"
+                    style="@style/button_style"
+                    android:text="Flipkart" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x26-->
+                <Button
+                    android:id="@+id/btAmazon"
+                    style="@style/button_style"
+                    android:text="Amazon" />
+                <!--0x27-->
+                <Button
+                    android:id="@+id/btMyntra"
+                    style="@style/button_style"
+                    android:text="Myntra" />
+                <!--0x28-->
+                <Button
+                    android:id="@+id/btNoiseApp"
+                    style="@style/button_style"
+                    android:text="NoiseApp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x29-->
+                <Button
+                    android:id="@+id/btDailyHunt"
+                    style="@style/button_style"
+                    android:text="DailyHunt" />
+                <!--0x2A-->
+                <Button
+                    android:id="@+id/btInshorts"
+                    style="@style/button_style"
+                    android:text="Inshorts" />
+                <!--0x2B-->
+                <Button
+                    android:id="@+id/btBookMyShow"
+                    style="@style/button_style"
+                    android:text="BookMyShow" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x2C-->
+                <Button
+                    android:id="@+id/btCalendar"
+                    style="@style/button_style"
+                    android:text="Calendar" />
+                <!--0x2D-->
+                <Button
+                    android:id="@+id/btJioTv"
+                    style="@style/button_style"
+                    android:text="Jio Tv" />
+                <!--0x2E-->
+                <Button
+                    android:id="@+id/btMakeMyTrip"
+                    style="@style/button_style"
+                    android:text="Make My Trip" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x2F-->
+                <Button
+                    android:id="@+id/btNetflix"
+                    style="@style/button_style"
+                    android:text="Netflix" />
+                <!--0x30-->
+                <Button
+                    android:id="@+id/btOla"
+                    style="@style/button_style"
+                    android:text="Ola" />
+                <!--0x31-->
+                <Button
+                    android:id="@+id/btReflexApp"
+                    style="@style/button_style"
+                    android:text="Reflex App" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x32-->
+                <Button
+                    android:id="@+id/btUber"
+                    style="@style/button_style"
+                    android:text="Uber" />
+                <!--0x33-->
+                <Button
+                    android:id="@+id/btYTMusic"
+                    style="@style/button_style"
+                    android:text="YT Music" />
+                <!--0x34-->
+                <Button
+                    android:id="@+id/btWhatsAppBusiness"
+                    style="@style/button_style"
+                    android:text="WhatsApp Business" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x35-->
+                <Button
+                    android:id="@+id/btDunzo"
+                    style="@style/button_style"
+                    android:text="Dunzo" />
+                <!--0x36-->
+                <Button
+                    android:id="@+id/btGaana"
+                    style="@style/button_style"
+                    android:text="Gaana" />
+                <!--0x37-->
+                <Button
+                    android:id="@+id/btGoogleDrive"
+                    style="@style/button_style"
+                    android:text="Google Drive" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x38-->
+                <Button
+                    android:id="@+id/btGoogleChat"
+                    style="@style/button_style"
+                    android:text="GoogleChat" />
+                <!--0x39-->
+                <Button
+                    android:id="@+id/btWynkMusic"
+                    style="@style/button_style"
+                    android:text="Wynk music" />
+                <!--0x3A-->
+                <Button
+                    android:id="@+id/btYahoo"
+                    style="@style/button_style"
+                    android:text="Yahoo" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x3B-->
+                <Button
+                    android:id="@+id/btTitanSmartWorld"
+                    style="@style/button_style"
+                    android:text="Titan Smart World" />
+                <!--0x3C-->
+                <Button
+                    android:id="@+id/btSlack"
+                    style="@style/button_style"
+                    android:text="Slack" />
+                <!--0x3D-->
+                <Button
+                    android:id="@+id/btSpotify"
+                    style="@style/button_style"
+                    android:text="Spotify" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x3E-->
+                <Button
+                    android:id="@+id/btOKRu"
+                    style="@style/button_style"
+                    android:text="Odnoklassniki(OK.ru)" />
+                <!--0x3F-->
+                <Button
+                    android:id="@+id/btYandex"
+                    style="@style/button_style"
+                    android:text="Yandex" />
+                <!--0x40-->
+                <Button
+                    android:id="@+id/btMagalu"
+                    style="@style/button_style"
+                    android:text="Magalu" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x41-->
+                <Button
+                    android:id="@+id/btAmericanas"
+                    style="@style/button_style"
+                    android:text="Americanas" />
+                <!--0x42-->
+                <Button
+                    android:id="@+id/btEnjoei"
+                    style="@style/button_style"
+                    android:text="Enjoei" />
+                <!--0x43-->
+                <Button
+                    android:id="@+id/btAliexpress"
+                    style="@style/button_style"
+                    android:text="Aliexpress" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x44-->
+                <Button
+                    android:id="@+id/btShopee"
+                    style="@style/button_style"
+                    android:text="Shopee" />
+                <!--0x45-->
+                <Button
+                    android:id="@+id/btTikTok"
+                    style="@style/button_style"
+                    android:text="TikTok" />
+                <!--0x46-->
+                <Button
+                    android:id="@+id/bt99taxi"
+                    style="@style/button_style"
+                    android:text="99 taxi" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x47-->
+                <Button
+                    android:id="@+id/btIfood"
+                    style="@style/button_style"
+                    android:text="Ifood" />
+                <!--0x48-->
+                <Button
+                    android:id="@+id/btMercadolivre"
+                    style="@style/button_style"
+                    android:text="Mercado livre" />
+                <!--0x49-->
+                <Button
+                    android:id="@+id/btAlarm"
+                    style="@style/button_style"
+                    android:text="Alarm" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x4A-->
+                <Button
+                    android:id="@+id/btTechnosConnect"
+                    style="@style/button_style"
+                    android:text="Technos Connect" />
+                <!--0x4B-->
+                <Button
+                    android:id="@+id/btNubank"
+                    style="@style/button_style"
+                    android:text="Nubank" />
+                <!--0x4C-->
+                <Button
+                    android:id="@+id/btBradesco"
+                    style="@style/button_style"
+                    android:text="Bradesco" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x4D-->
+                <Button
+                    android:id="@+id/btItau"
+                    style="@style/button_style"
+                    android:text="Itaú" />
+                <!--0x4E-->
+                <Button
+                    android:id="@+id/btBancoDoBrasil"
+                    style="@style/button_style"
+                    android:text="Banco do brasil" />
+                <!--0x4F-->
+                <Button
+                    android:id="@+id/btCorreios"
+                    style="@style/button_style"
+                    android:text="Correios" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x50-->
+                <Button
+                    android:id="@+id/btBancoInter"
+                    style="@style/button_style"
+                    android:text="Banco inter" />
+                <!--0x51-->
+                <Button
+                    android:id="@+id/btCaixaEconomica"
+                    style="@style/button_style"
+                    android:text="Caixa economica" />
+                <!--0x52-->
+                <Button
+                    android:id="@+id/btNeon"
+                    style="@style/button_style"
+                    android:text="Neon" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x53-->
+                <Button
+                    android:id="@+id/btSantander"
+                    style="@style/button_style"
+                    android:text="Santander" />
+                <!--0x54-->
+                <Button
+                    android:id="@+id/btNext"
+                    style="@style/button_style"
+                    android:text="Next" />
+                <!--0x55-->
+                <Button
+                    android:id="@+id/btGoogleCalendar"
+                    style="@style/button_style"
+                    android:text="Google calendar" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x56-->
+                <Button
+                    android:id="@+id/btShein"
+                    style="@style/button_style"
+                    android:text="Shein" />
+                <!--0x57-->
+                <Button
+                    android:id="@+id/btGoogleTask"
+                    style="@style/button_style"
+                    android:text="Google task" />
+                <!--0x58-->
+                <Button
+                    android:id="@+id/btMicrosoftToDo"
+                    style="@style/button_style"
+                    android:text="Microsoft to do" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x59-->
+                <Button
+                    android:id="@+id/btTickTick"
+                    style="@style/button_style"
+                    android:text="TickTick" />
+                <!--0x5A-->
+                <Button
+                    android:id="@+id/btTodoist"
+                    style="@style/button_style"
+                    android:text="Todoist" />
+                <!--0x5B-->
+                <Button
+                    android:id="@+id/btMeesho"
+                    style="@style/button_style"
+                    android:text="Meesho" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x5C-->
+                <Button
+                    android:id="@+id/btZivame"
+                    style="@style/button_style"
+                    android:text="Zivame" />
+                <!--0x5D-->
+                <Button
+                    android:id="@+id/btAjio"
+                    style="@style/button_style"
+                    android:text="Ajio" />
+                <!--0x5E-->
+                <Button
+                    android:id="@+id/btUrbanic"
+                    style="@style/button_style"
+                    android:text="Urbanic" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x5F-->
+                <Button
+                    android:id="@+id/btNykaa"
+                    style="@style/button_style"
+                    android:text="Nykaa" />
+                <!--0x60-->
+                <Button
+                    android:id="@+id/btHealthifyme"
+                    style="@style/button_style"
+                    android:text="Healthifyme" />
+                <!--0x61-->
+                <Button
+                    android:id="@+id/btCultfit"
+                    style="@style/button_style"
+                    android:text="Cultfit" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x62-->
+                <Button
+                    android:id="@+id/btFlo"
+                    style="@style/button_style"
+                    android:text="Flo" />
+                <!--0x63-->
+                <Button
+                    android:id="@+id/btHinge"
+                    style="@style/button_style"
+                    android:text="Hinge" />
+                <!--0x64-->
+                <Button
+                    android:id="@+id/btBumble"
+                    style="@style/button_style"
+                    android:text="Bumble" />
+            </LinearLayout>
+            <LinearLayout style="@style/linearLayout_style">
+                <!--0x65-->
+                <Button
+                    android:id="@+id/btAlipay"
+                    style="@style/button_style"
+                    android:text="Alipay" />
+                <!--0x66-->
+                <Button
+                    android:id="@+id/btMeituan"
+                    style="@style/button_style"
+                    android:text="Meituan" />
+                <!--0x67-->
+                <Button
+                    android:id="@+id/btWeibo"
+                    style="@style/button_style"
+                    android:text="Weibo" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

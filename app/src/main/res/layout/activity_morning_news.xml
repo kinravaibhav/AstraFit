@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/setMorningNewsEnable"
+            style="@style/button_style"
+            android:text="@string/setMorningNewsEnable" />
+
+        <Button
+            android:id="@+id/queryMorningNewsEnable"
+            style="@style/button_style"
+            android:text="@string/queryMorningNewsEnable" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/setMorningNewsContentSwitch"
+            style="@style/button_style"
+            android:text="@string/setMorningNewsContentSwitch" />
+
+        <Button
+            android:id="@+id/queryMorningNewsContentSwitch"
+            style="@style/button_style"
+            android:text="@string/queryMorningNewsContentSwitch" />
+    </LinearLayout>
+
+
+
+</LinearLayout>

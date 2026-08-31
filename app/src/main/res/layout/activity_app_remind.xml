@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/sendMessage"
+            style="@style/button_style"
+            android:text="@string/sendMessage" />
+
+        <Button
+            android:id="@+id/getMessageConvention"
+            style="@style/button_style"
+            android:text="@string/getMessageConvention" />
+
+        <Button
+            android:id="@+id/setNotificationConfig"
+            style="@style/button_style"
+            android:text="@string/setNotificationConfig" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/getSupportMessageType"
+            style="@style/button_style"
+            android:text="@string/getSupportMessageType" />
+
+        <Button
+            android:id="@+id/deleteMessage"
+            style="@style/button_style"
+            android:text="@string/deleteMessage" />
+
+        <Button
+            android:id="@+id/replyDeviceVoiceContent"
+            style="@style/button_style"
+            android:text="@string/replyDeviceVoiceContent" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/setReplyDeviceContentStatus"
+            style="@style/button_style"
+            android:text="@string/setReplyDeviceContentStatus" />
+
+        <Button
+            android:id="@+id/setAppQuickReplyEnable"
+            style="@style/button_style"
+            android:text="@string/setAppQuickReplyEnable" />
+
+        <Button
+            android:id="@+id/syncAppQuickReplyContent"
+            style="@style/button_style"
+            android:text="@string/syncAppQuickReplyContent" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <TextView
+            android:id="@+id/tv_sync_press"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@color/color_22"
+            android:textSize="14dp" />
+
+    </LinearLayout>
+
+
+</LinearLayout>

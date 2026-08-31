@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:text="Music"
+        android:textColor="@color/colorAccent" />
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/queryMusicDiskUsage"
+            style="@style/button_style"
+            android:text="@string/queryMusicDiskUsage" />
+
+        <Button
+            android:id="@+id/queryAllMusicFile"
+            style="@style/button_style"
+            android:text="@string/queryAllMusicFile" />
+
+        <Button
+            android:id="@+id/queryOneMusicFile"
+            style="@style/button_style"
+            android:text="@string/queryOneMusicFile" />
+
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/deleteAllMusicFile"
+            style="@style/button_style"
+            android:text="@string/deleteAllMusicFile" />
+
+        <Button
+            android:id="@+id/deleteOneMusicFile"
+            style="@style/button_style"
+            android:text="@string/deleteOneMusicFile" />
+
+        <Button
+            android:id="@+id/readMusicFileContent"
+            style="@style/button_style"
+            android:text="@string/readMusicFileContent" />
+
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/syncMusicFileContent"
+            style="@style/button_style"
+            android:text="@string/syncMusicFileContent" />
+
+        <Button
+            android:id="@+id/syncMusicFileContents"
+            style="@style/button_style"
+            android:text="@string/syncMusicFileContents" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:text="Playlist"
+        android:textColor="@color/colorAccent" />
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/queryPlaylistDiskUsage"
+            style="@style/button_style"
+            android:text="@string/queryPlaylistDiskUsage" />
+
+        <Button
+            android:id="@+id/queryAllPlaylist"
+            style="@style/button_style"
+            android:text="@string/queryAllPlaylist" />
+
+        <Button
+            android:id="@+id/queryOnePlaylist"
+            style="@style/button_style"
+            android:text="@string/queryOnePlaylist" />
+
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/deleteAllPlaylist"
+            style="@style/button_style"
+            android:text="@string/deleteAllPlaylist" />
+
+        <Button
+            android:id="@+id/deleteOnePlaylist"
+            style="@style/button_style"
+            android:text="@string/deleteOnePlaylist" />
+
+        <Button
+            android:id="@+id/readPlaylistContent"
+            style="@style/button_style"
+            android:text="@string/readPlaylistContent" />
+
+    </LinearLayout>
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <Button
+            android:id="@+id/setMusicPlaylist"
+            style="@style/button_style"
+            android:text="@string/setMusicPlaylist" />
+
+
+    </LinearLayout>
+
+
+    <LinearLayout style="@style/linearLayout_style">
+
+        <TextView
+            android:id="@+id/tv_sync_press"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@color/color_22"
+            android:textSize="14dp" />
+
+    </LinearLayout>
+
+
+</LinearLayout>
