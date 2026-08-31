@@ -23,8 +23,7 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install SDK packages
-        run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
@@ -34,8 +33,7 @@ jobs:
 
       - name: Show APK info
         if: success()
-        run: |
-          find app/build/outputs -name "*.apk" -print -exec ls -lh {} \;
+        run: find app/build/outputs -name "*.apk" -print -exec ls -lh {} \;
 
       - name: Upload debug APK
         if: success()
