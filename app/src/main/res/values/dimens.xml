@@ -1,7 +1,0 @@
-<resources>
-
-    <dimen name="button_text_size">10dp</dimen>
-    <dimen name="button_margin_start">5dp</dimen>
-    <dimen name="dp_40">40dp</dimen>
-    <dimen name="settings_margin_left">15dp</dimen>
-</resources>

@@ -1,0 +1,145 @@
+name: Build AstraFit
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+# Required so the web preview can publish to GitHub Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: astrafit-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned: the platform overlay appends Groovy to android/app/build.gradle,
+  # which newer Flutter templates replace with build.gradle.kts.
+  FLUTTER_VERSION: 3.24.5
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Prepare platforms
+        run: |
+          chmod +x tool/*.sh
+          ./tool/prepare_platforms.sh --android-overlay
+
+      - run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    needs: analyze
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Prepare platforms
+        run: |
+          chmod +x tool/*.sh
+          ./tool/prepare_platforms.sh --android-overlay
+
+      - run: flutter pub get
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Report APK
+        run: ls -lh build/app/outputs/flutter-apk/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astrafit-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-logs
+          path: |
+            build/**/outputs/logs/**
+            android/build/**/reports/**
+          if-no-files-found: ignore
+
+  web:
+    name: Web preview
+    runs-on: ubuntu-latest
+    needs: analyze
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Prepare platforms
+        run: |
+          chmod +x tool/*.sh
+          ./tool/prepare_platforms.sh
+
+      - run: flutter pub get
+
+      # base-href must match the repo path: Pages serves the site from
+      # /<repo>/, not the domain root.
+      - name: Build web
+        run: |
+          flutter build web --release --base-href "/${GITHUB_REPOSITORY#*/}/"
+
+      # Flutter web is a single-page app; Pages needs a 404 fallback so a deep
+      # link or a refresh does not 404.
+      - name: Add SPA fallback
+        run: cp build/web/index.html build/web/404.html
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astrafit-web
+          path: build/web
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy-pages:
+    name: Publish web preview
+    runs-on: ubuntu-latest
+    needs: web
+    if: github.ref_name == github.event.repository.default_branch
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

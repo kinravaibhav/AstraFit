@@ -1,0 +1,50 @@
+
+// ---------------------------------------------------------------------------
+// AstraFit platform overlay — appended to the generated Flutter build.gradle.
+//
+// Gradle allows an extension block to be re-opened, so this adds to whatever
+// `flutter create` produced instead of replacing it. That keeps the overlay
+// working across Flutter template changes.
+// ---------------------------------------------------------------------------
+
+android {
+    // `flutter create --org com.astrafit --project-name astrafit` derives
+    // com.astrafit.astrafit, which does not match the Kotlin package. Pin both
+    // to the package the sources actually declare so the manifest, the R class
+    // and the installed applicationId agree.
+    namespace 'com.astrafit.app'
+
+    defaultConfig {
+        applicationId "com.astrafit.app"
+        // The UTE SDK targets API 23+; Flutter's default of 21 will not link.
+        minSdkVersion 23
+    }
+
+    // The SDK still references the legacy Apache HTTP classes.
+    useLibrary 'org.apache.http.legacy'
+
+    packagingOptions {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/INDEX.LIST"
+            excludes += "/META-INF/DEPENDENCIES"
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'])
+    // The SDK serialises its beans with Gson but does not bundle it.
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
