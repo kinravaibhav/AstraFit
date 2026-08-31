@@ -41,7 +41,19 @@ mkdir -p "$ANDROID/app/libs"
 cp "$OVERLAY/app/libs/"*.aar "$ANDROID/app/libs/"
 echo "    libs: $(ls "$ANDROID/app/libs" | tr '\n' ' ')"
 
-# 4. Gradle additions. Appending re-opens the android/dependencies blocks
+# 4. Launcher icons — replaces the Flutter template's default blue icon at
+#    every density with the AstraFit mark.
+for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+  src="$OVERLAY/app/src/main/res/mipmap-$density/ic_launcher.png"
+  dest="$ANDROID/app/src/main/res/mipmap-$density"
+  if [ -f "$src" ]; then
+    mkdir -p "$dest"
+    cp "$src" "$dest/ic_launcher.png"
+  fi
+done
+echo "    launcher icons"
+
+# 5. Gradle additions. Appending re-opens the android/dependencies blocks
 #    rather than overwriting the generated file. Guarded so a second run does
 #    not append twice.
 APP_GRADLE="$ANDROID/app/build.gradle"

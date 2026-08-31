@@ -8,6 +8,7 @@ import '../../app/theme/tokens.dart';
 // extension into scope when its defining library is imported.
 import '../../data/models/device.dart';
 import '../../shared/format.dart';
+import '../../shared/widgets/brand.dart';
 import '../../shared/widgets/surfaces.dart';
 import '../band/band_bind_screen.dart';
 import '../band/band_detail_screen.dart';
@@ -128,6 +129,8 @@ class SettingsScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.xl),
+                  const Center(child: AstraFitLockup(size: 120)),
                 ],
               ),
             ),
@@ -155,17 +158,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          width: 36,
-          height: 36,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.14),
-            borderRadius: BorderRadius.circular(AppRadius.base),
-            border: Border.all(color: AppColors.primary.withOpacity(0.4)),
-          ),
-          child: const Icon(Icons.bolt_rounded, size: 20, color: AppColors.primary),
-        ),
+        const AstraFitMark(size: 36),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(

@@ -9,6 +9,7 @@ import '../../data/models/device.dart';
 import '../../data/models/profile.dart';
 import '../../shared/app_icons.dart';
 import '../../shared/format.dart';
+import '../../shared/widgets/brand.dart';
 import '../../shared/widgets/bar_chart.dart';
 import '../../shared/widgets/progress_ring.dart';
 import '../../shared/widgets/surfaces.dart';
@@ -114,21 +115,7 @@ class _Header extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.16),
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              border: Border.all(color: AppColors.outlineVariant),
-            ),
-            child: const Icon(
-              Icons.bolt_rounded,
-              size: 20,
-              color: AppColors.primary,
-            ),
-          ),
+          const AstraFitMark(size: 40),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Text(

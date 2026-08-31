@@ -7,6 +7,7 @@ import '../../app/theme/tokens.dart';
 import '../../data/models/social.dart';
 import '../../shared/app_icons.dart';
 import '../../shared/format.dart';
+import '../../shared/widgets/brand.dart';
 import '../../shared/widgets/progress_ring.dart';
 import '../../shared/widgets/surfaces.dart';
 
@@ -84,17 +85,7 @@ class _Header extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.14),
-              borderRadius: BorderRadius.circular(AppRadius.base),
-              border: Border.all(color: AppColors.primary.withOpacity(0.4)),
-            ),
-            child: const Icon(Icons.bolt_rounded, size: 20, color: AppColors.primary),
-          ),
+          const AstraFitMark(size: 36),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(

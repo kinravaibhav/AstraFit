@@ -86,12 +86,25 @@ class UteBandBridge(private val context: Context) {
             it.setStreamHandler(object : EventChannel.StreamHandler {
                 override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
                     stateSink = events
-                    connection?.setConnectStateListener(connectStateListener)
-                    // Replay current state so a late listener is not stranded.
-                    val connected = client?.isConnected == true
-                    events?.success(
-                        mapOf("state" to if (connected) "connected" else "disconnected")
-                    )
+                    // Registering the listener reaches into the SDK, which
+                    // lazily builds its GATT connection object and can block.
+                    // onListen runs on the platform main thread, so doing that
+                    // here freezes the whole UI.
+                    worker.execute {
+                        val connected = runCatching {
+                            connection?.setConnectStateListener(connectStateListener)
+                            client?.isConnected == true
+                        }.getOrDefault(false)
+                        // Replay current state so a late listener is not stranded.
+                        main.post {
+                            stateSink?.success(
+                                mapOf(
+                                    "state" to
+                                        if (connected) "connected" else "disconnected"
+                                )
+                            )
+                        }
+                    }
                 }
 
                 override fun onCancel(arguments: Any?) {
@@ -124,36 +137,27 @@ class UteBandBridge(private val context: Context) {
         worker.shutdown()
     }
 
+    /**
+     * Nothing here may touch the SDK directly.
+     *
+     * MethodChannel handlers run on the platform main thread, and every UTE
+     * call — including the ones that look like cheap getters — can block on
+     * GATT I/O. A blocked main thread is an ANR: the last frame stays on
+     * screen and the app stops responding to touch. So every branch hands off
+     * to [dispatch], which runs on the worker and posts the result back.
+     */
     private fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
-        when (call.method) {
-            // Scanning and connection touch the Bluetooth adapter and the
-            // event sinks, so they stay on the main thread.
-            "isBluetoothEnabled" -> result.success(client?.isBluetoothEnable == true)
-            "startScan" -> startScan(call, result)
-            "stopScan" -> {
-                runCatching { client?.cancelScan() }
-                result.success(null)
-            }
-            "connect" -> connect(call, result)
-            "disconnect" -> {
-                runCatching { client?.disconnect() }
-                result.success(null)
-            }
-            else -> dispatch(call, result)
-        }
+        dispatch(call, result)
     }
 
+    /** Runs on the worker. Throws [BandError] to surface a typed failure. */
     @SuppressLint("MissingPermission")
-    private fun startScan(call: MethodCall, result: MethodChannel.Result) {
+    private fun startScan(call: MethodCall): Any? {
         val timeout = (call.argument<Int>("timeoutMs") ?: 12_000).toLong()
         val bleClient = client
-        if (bleClient == null) {
-            result.error("unavailable", "Bluetooth client is not initialised", null)
-            return
-        }
+            ?: throw BandError("unavailable", "Bluetooth is not available on this device.")
         if (!bleClient.isBluetoothEnable) {
-            result.error("bluetooth_off", "Bluetooth is turned off", null)
-            return
+            throw BandError("bluetooth_off", "Bluetooth is turned off.")
         }
 
         val started = bleClient.scanDevice(object : UteScanCallback {
@@ -170,8 +174,8 @@ class UteBandBridge(private val context: Context) {
             }
         }, timeout)
 
-        if (started) result.success(null)
-        else result.error("scan_failed", "Could not start scanning", null)
+        if (!started) throw BandError("scan_failed", "Could not start scanning.")
+        return null
     }
 
     @SuppressLint("MissingPermission")
@@ -193,56 +197,85 @@ class UteBandBridge(private val context: Context) {
         }
     }
 
+    /** Runs on the worker. */
     @SuppressLint("MissingPermission")
-    private fun connect(call: MethodCall, result: MethodChannel.Result) {
+    private fun connect(call: MethodCall): Boolean {
         val address = call.argument<String>("address")
         if (address.isNullOrBlank()) {
-            result.error("bad_args", "address is required", null)
-            return
+            throw BandError("bad_args", "A band address is required.")
         }
         val bleClient = client
-        if (bleClient == null) {
-            result.error("unavailable", "Bluetooth client is not initialised", null)
-            return
-        }
+            ?: throw BandError("unavailable", "Bluetooth is not available on this device.")
+
         runCatching { bleClient.cancelScan() }
 
-        if (bleClient.isConnected(address)) {
-            result.success(true)
-            return
-        }
+        if (bleClient.isConnected(address)) return true
 
         main.post { stateSink?.success(mapOf("state" to "connecting")) }
         val conn = bleClient.connect(address)
         conn?.setConnectStateListener(connectStateListener)
         // `connect` is asynchronous; the connected state arrives through the
         // listener. Report the attempt as started rather than blocking here.
-        result.success(conn != null)
+        return conn != null
     }
 
-    /** Runs a blocking SDK command off the main thread. */
+    /**
+     * Runs a blocking SDK command off the main thread and completes the
+     * Result back on it — a MethodChannel Result may only be completed on the
+     * main thread, and the SDK may only be called off it.
+     */
     private fun dispatch(call: MethodCall, result: MethodChannel.Result) {
-        worker.execute {
-            try {
-                val value = execute(call)
-                main.post { result.success(value) }
-            } catch (e: NotConnectedException) {
-                main.post { result.error("not_connected", e.message, null) }
-            } catch (e: Throwable) {
-                main.post {
-                    result.error("band_error", e.message ?: "Band command failed", null)
+        val submitted = runCatching {
+            worker.execute {
+                try {
+                    val value = execute(call)
+                    main.post { result.success(value) }
+                } catch (e: BandError) {
+                    main.post { result.error(e.code, e.message, null) }
+                } catch (e: Throwable) {
+                    main.post {
+                        result.error(
+                            "band_error",
+                            e.message ?: "Band command failed",
+                            null
+                        )
+                    }
                 }
             }
+        }.isSuccess
+
+        // The executor is shut down in detach(); a call arriving after that
+        // must still be answered or the Dart future never completes.
+        if (!submitted) {
+            result.error("detached", "The band bridge is shutting down.", null)
         }
     }
 
-    private class NotConnectedException :
-        IllegalStateException("Your band is not connected.")
+    /** A failure with a stable code the Dart layer can branch on. */
+    private class BandError(val code: String, message: String) :
+        IllegalStateException(message)
 
     private fun requireConnection(): UteBleConnection =
-        connection?.takeIf { client?.isConnected == true } ?: throw NotConnectedException()
+        connection?.takeIf { client?.isConnected == true }
+            ?: throw BandError("not_connected", "Your band is not connected.")
 
     private fun execute(call: MethodCall): Any? = when (call.method) {
+        "isBluetoothEnabled" -> client?.isBluetoothEnable == true
+
+        "startScan" -> startScan(call)
+
+        "stopScan" -> {
+            runCatching { client?.cancelScan() }
+            null
+        }
+
+        "connect" -> connect(call)
+
+        "disconnect" -> {
+            runCatching { client?.disconnect() }
+            null
+        }
+
         "unbind" -> {
             // Best-effort: tell the band to drop the bond, then forget it.
             runCatching { requireConnection().removeBondDevice(1) }

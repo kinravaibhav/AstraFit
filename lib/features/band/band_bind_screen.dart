@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../app/state/band_controller.dart';
 import '../../app/theme/tokens.dart';
 import '../../data/models/device.dart';
+import '../../shared/widgets/brand.dart';
 import '../../shared/widgets/surfaces.dart';
 
 /// Pushed from Settings when no band is bound yet. Starts a scan on entry and
@@ -53,10 +54,19 @@ class _BandBindScreenState extends State<BandBindScreen> {
           children: [
             Column(
               children: [
+                // Binding is the first thing a new user does, and the one
+                // screen with room to introduce the brand properly.
+                const Padding(
+                  padding: EdgeInsets.only(
+                    top: AppSpacing.lg,
+                    bottom: AppSpacing.md,
+                  ),
+                  child: AstraFitLockup(size: 150),
+                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.screenMargin,
-                    AppSpacing.md,
+                    0,
                     AppSpacing.screenMargin,
                     AppSpacing.sm,
                   ),
@@ -64,6 +74,7 @@ class _BandBindScreenState extends State<BandBindScreen> {
                     'Put your band close to the phone. Screenless bands appear '
                     'by their model name.',
                     style: AppTypography.bodySm.copyWith(color: AppColors.muted),
+                    textAlign: TextAlign.center,
                   ),
                 ),
                 if (band.error != null)

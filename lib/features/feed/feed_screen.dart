@@ -7,6 +7,7 @@ import '../../app/theme/tokens.dart';
 import '../../data/models/social.dart';
 import '../../shared/app_icons.dart';
 import '../../shared/format.dart';
+import '../../shared/widgets/brand.dart';
 import '../../shared/widgets/surfaces.dart';
 
 /// Activity feed: a composer at the top, then every [FeedPost] rendered per
@@ -86,17 +87,7 @@ class _FeedHeader extends StatelessWidget {
     final myInitials = Fmt.initials(context.watch<SettingsController>().profile.displayName);
     return Row(
       children: [
-        Container(
-          width: 36,
-          height: 36,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.16),
-            borderRadius: BorderRadius.circular(AppRadius.base),
-            border: Border.all(color: AppColors.outlineVariant),
-          ),
-          child: const Icon(Icons.bolt_rounded, size: 20, color: AppColors.primary),
-        ),
+        const AstraFitMark(size: 36),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
